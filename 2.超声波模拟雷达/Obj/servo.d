@@ -1,0 +1,12 @@
+.\obj\servo.o: user\servo.c
+.\obj\servo.o: user\servo.h
+.\obj\servo.o: .\FWlib\inc\stm32f10x_tim.h
+.\obj\servo.o: .\user\stm32f10x.h
+.\obj\servo.o: .\user\core_cm3.h
+.\obj\servo.o: E:\MDK5\ARM\ARMCC\Bin\..\include\stdint.h
+.\obj\servo.o: .\user\system_stm32f10x.h
+.\obj\servo.o: .\user\stm32f10x_conf.h
+.\obj\servo.o: .\FWlib\inc\stm32f10x_gpio.h
+.\obj\servo.o: .\user\stm32f10x.h
+.\obj\servo.o: .\FWlib\inc\stm32f10x_rcc.h
+.\obj\servo.o: user\delay.h

@@ -1,0 +1,15 @@
+.\obj\radar.o: user\radar.c
+.\obj\radar.o: user\stm32f10x.h
+.\obj\radar.o: user\core_cm3.h
+.\obj\radar.o: E:\MDK5\ARM\ARMCC\Bin\..\include\stdint.h
+.\obj\radar.o: user\system_stm32f10x.h
+.\obj\radar.o: user\stm32f10x_conf.h
+.\obj\radar.o: .\FWlib\inc\stm32f10x_gpio.h
+.\obj\radar.o: .\user\stm32f10x.h
+.\obj\radar.o: .\FWlib\inc\stm32f10x_rcc.h
+.\obj\radar.o: user\Lcd_Driver.h
+.\obj\radar.o: user\GUI.h
+.\obj\radar.o: user\delay.h
+.\obj\radar.o: user\bmp.h
+.\obj\radar.o: E:\MDK5\ARM\ARMCC\Bin\..\include\math.h
+.\obj\radar.o: user\radar.h
