@@ -30,7 +30,7 @@ class ObstaclePusher(Node):
     def __init__(self):
         super().__init__('obstacle_pusher')
 
-        self.declare_parameter('cmd_vel_topic', '/rescue_vehicle/cmd_vel')
+        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
         self.cmd_vel_topic = self.get_parameter('cmd_vel_topic').value
 
         self.current_yaw = 0.0
@@ -40,7 +40,7 @@ class ObstaclePusher(Node):
 
         # 订阅里程计获取朝向
         self.odom_sub = self.create_subscription(
-            Odometry, '/rescue_vehicle/odom', self.odom_callback, 10)
+            Odometry, '/odom', self.odom_callback, 10)
 
         # 订阅指令
         self.command_sub = self.create_subscription(

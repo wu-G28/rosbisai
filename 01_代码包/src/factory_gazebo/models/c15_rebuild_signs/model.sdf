@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="c15_rebuild_signs">
+    <static>true</static>
+    <link name="material_package_placeholder"/>
+  </model>
+</sdf>

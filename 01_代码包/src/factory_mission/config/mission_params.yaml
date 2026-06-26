@@ -1,0 +1,92 @@
+mission:
+  target_runtime_seconds: 300
+  primary_target_count: 5
+  core_target_count: 4
+  state_sequence:
+    - INIT
+    - CHECK_SYSTEM
+    - PRIMARY_SCAN
+    - VERIFY_PRIMARY_COMPLETE
+    - SEARCH_ENTRANCE
+    - PLAN_PUSH
+    - PUSH_OBSTACLE
+    - VERIFY_CLEARANCE
+    - ENTER_CORE
+    - CORE_SCAN_INIT
+    - CORE_360_SCAN
+    - CORE_TARGET_FUSION
+    - PUBLISH_CORE_MARKERS
+    - FINISH
+
+geometry:
+  entrance_center: [0.15, 0.40]
+  entrance_normal: [0.00, -1.00]
+  door_width: 0.50
+  obstacle_size: 0.30
+  core_wall_thickness: 0.10
+  robot_width: 0.38
+  required_clear_width: 0.42
+
+navigation_goals:
+  start: [-0.95, -1.18, 1.5708]
+  primary_patrol_route:
+    lanes:
+      left_corridor:
+        axis: x
+        coordinate: -0.95
+        face: [-1.00, 0.00]
+      inner_wall:
+        axis: x
+        coordinate: -0.75
+        face: [1.00, 0.00]
+      top_corridor:
+        axis: y
+        coordinate: 1.12
+        face: [0.00, 1.00]
+        min_variable: -0.10
+        max_variable: 0.95
+    inspection_targets:
+      - id: H1
+        sign_xy: [-1.464, -0.45]
+        lane: left_corridor
+      - id: H2
+        sign_xy: [-0.456, 0.29]
+        lane: inner_wall
+      - id: H3
+        sign_xy: [-1.464, 1.05]
+        lane: left_corridor
+      - id: H4
+        sign_xy: [-0.10, 1.464]
+        lane: top_corridor
+      - id: H5
+        sign_xy: [1.10, 1.464]
+        lane: top_corridor
+  entrance_approach_goals:
+    - [0.15, 1.12, -1.5708]
+  entrance_search_hint: [0.15, 0.95, -1.5708]
+  core_scan_points:
+    - [0.15, -0.95, -1.5708]
+    - [1.00, -0.95, -1.5708]
+    - [0.45, -0.35, 3.1416]
+    - [0.75, -0.85, 0.00]
+    - [0.75, 0.20, 0.00]
+
+push:
+  control_mode: physics_contact_only
+  push_prepare_distance: 0.55
+  core_observe_distance: 0.45
+  push_speed: 0.08
+  max_push_time: 12.0
+  retry_count: 2
+  max_angular_correction: 0.10
+  obstacle_leave_distance: 0.35
+  forbidden_assist:
+    delete_model: false
+    hide_model: false
+    set_entity_state_teleport: false
+
+logging:
+  primary_prefix: "[PRIMARY]"
+  clearing_prefix: "[CLEARING]"
+  core_prefix: "[CORE]"
+  final_success_line: "MISSION STATUS: SUCCESS"

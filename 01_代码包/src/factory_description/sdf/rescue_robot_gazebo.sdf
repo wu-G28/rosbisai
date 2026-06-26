@@ -1,0 +1,807 @@
+<sdf version="1.7">
+  <model name="c15_rescue_robot">
+    <link name="base_link">
+      <inertial>
+        <pose>0.020725 -0 0.093031 0 -0 0</pose>
+        <mass>3.441</mass>
+        <inertia>
+          <ixx>0.0281982</ixx>
+          <ixy>-8.98804e-21</ixy>
+          <ixz>-0.000978054</ixz>
+          <iyy>0.0438564</iyy>
+          <iyz>-4.03457e-20</iyz>
+          <izz>0.048737</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0.09 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.34 0.32 0.16</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="base_link_fixed_joint_lump__bumper_center_collision_collision_1">
+        <pose>0.2 0 0.1 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.24 0.14</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="base_link_fixed_joint_lump__bumper_left_arc_collision_collision_2">
+        <pose>0.179 0.14 0.1 0 -0 0.35</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.1 0.14</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="base_link_fixed_joint_lump__bumper_right_arc_collision_collision_3">
+        <pose>0.179 -0.14 0.1 0 0 -0.35</pose>
+        <geometry>
+          <box>
+            <size>0.045 0.1 0.14</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="base_link_fixed_joint_lump__lower_chassis_visual">
+        <pose>-0.01 0 0.065 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3 0.27 0.09</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__upper_deck_visual_1">
+        <pose>-0.03 0 0.135 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.22 0.2 0.055</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__front_hood_visual_2">
+        <pose>0.105 0 0.132 0 -0.18 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.22 0.045</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__rear_deck_visual_3">
+        <pose>-0.135 0 0.115 0 0.12 0</pose>
+        <geometry>
+          <box>
+            <size>0.07 0.22 0.045</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__top_armor_panel_visual_4">
+        <pose>-0.035 0 0.168 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 0.16 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__front_face_panel_visual_5">
+        <pose>0.151 0 0.095 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.006 0.23 0.075</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__left_side_panel_visual_6">
+        <pose>0.015 0.138 0.085 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.22 0.006 0.055</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__right_side_panel_visual_7">
+        <pose>0.015 -0.138 0.085 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.22 0.006 0.055</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__screw_fl_visual_8">
+        <pose>0.105 0.07 0.176 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.004</length>
+            <radius>0.006</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__screw_fr_visual_9">
+        <pose>0.105 -0.07 0.176 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.004</length>
+            <radius>0.006</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__screw_rl_visual_10">
+        <pose>-0.125 0.07 0.176 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.004</length>
+            <radius>0.006</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__screw_rr_visual_11">
+        <pose>-0.125 -0.07 0.176 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.004</length>
+            <radius>0.006</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__camera_case_visual_12">
+        <pose>0.145 0 0.205 0 0.05 0</pose>
+        <geometry>
+          <box>
+            <size>0.055 0.034 0.034</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__camera_glass_panel_visual_13">
+        <pose>0.174963 0 0.203501 0 0.05 0</pose>
+        <geometry>
+          <box>
+            <size>0.004 0.026 0.022</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__camera_lens_visual_14">
+        <pose>0.178958 0 0.203301 3.14159 1.52079 3.14159</pose>
+        <geometry>
+          <cylinder>
+            <length>0.006</length>
+            <radius>0.01</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__camera_lens_accent_link_visual_15">
+        <pose>0.179956 0 0.203251 3.14159 1.52079 3.14159</pose>
+        <geometry>
+          <cylinder>
+            <length>0.006</length>
+            <radius>0.012</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__front_led_bar_link_visual_16">
+        <pose>0.168 0 0.145 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.006 0.16 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__left_side_led_link_visual_17">
+        <pose>0.025 0.163 0.105 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.006 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__lidar_lower_body_visual_18">
+        <pose>0.06 0 0.206 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.022</length>
+            <radius>0.045</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__lidar_blue_ring_visual_19">
+        <pose>0.06 0 0.22 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.006</length>
+            <radius>0.047</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__lidar_upper_body_visual_20">
+        <pose>0.06 0 0.234 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.022</length>
+            <radius>0.044</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__lidar_blue_ring_accent_link_visual_21">
+        <pose>0.06 0 0.22 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.006</length>
+            <radius>0.047</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__lidar_platform_link_visual_22">
+        <pose>0.06 0 0.185 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.12 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__front_bumper_roller_visual_23">
+        <pose>0.19 0 0.1 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.34</length>
+            <radius>0.035</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="base_link_fixed_joint_lump__right_side_led_link_visual_24">
+        <pose>0.025 -0.163 0.105 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.006 0.008</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <sensor name="rgbd_camera" type="depth">
+        <always_on>1</always_on>
+        <update_rate>15</update_rate>
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.005</near>
+            <far>6</far>
+          </clip>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+          <ros>
+            <remapping>~/image_raw:=/camera/color/image_raw</remapping>
+            <remapping>~/depth/image_raw:=/camera/depth/image_raw</remapping>
+            <remapping>~/camera_info:=/camera/camera_info</remapping>
+            <remapping>~/depth/camera_info:=/camera/depth/camera_info</remapping>
+            <remapping>~/points:=/camera/points</remapping>
+          </ros>
+          <frame_name>camera_sensor_link</frame_name>
+        </plugin>
+        <pose>0.18495 0 0.203001 0 0.05 0</pose>
+      </sensor>
+      <sensor name="front_lidar" type="ray">
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+              <resolution>1</resolution>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>8</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray>
+        <plugin name="gazebo_ros_laser" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+            <remapping>~/out:=scan</remapping>
+          </ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>lidar_link</frame_name>
+        </plugin>
+        <pose>0.06 0 0.22 0 -0 0</pose>
+      </sensor>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <pose relative_to="base_link">0 0.18 0.055 1.5708 -0 0</pose>
+      <parent>base_link</parent>
+      <child>left_wheel_link</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_wheel_link">
+      <pose relative_to="left_wheel_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.26</mass>
+        <inertia>
+          <ixx>0.001001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001001</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_wheel_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035</length>
+            <radius>0.055</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="left_wheel_link_fixed_joint_lump__left_tire_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035</length>
+            <radius>0.055</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="left_wheel_link_fixed_joint_lump__left_rim_outer_visual_1">
+        <pose>0 0 0.001 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.038</length>
+            <radius>0.04</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="left_wheel_link_fixed_joint_lump__left_hub_center_visual_2">
+        <pose>0 0 0.003 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.041</length>
+            <radius>0.015</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="left_wheel_link_fixed_joint_lump__left_wheel_hub_accent_link_visual_3">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.026</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="right_wheel_joint" type="revolute">
+      <pose relative_to="base_link">0 -0.18 0.055 1.5708 -0 0</pose>
+      <parent>base_link</parent>
+      <child>right_wheel_link</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_wheel_link">
+      <pose relative_to="right_wheel_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>0.26</mass>
+        <inertia>
+          <ixx>0.001001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.001001</iyy>
+          <iyz>0</iyz>
+          <izz>0.001001</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_wheel_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035</length>
+            <radius>0.055</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="right_wheel_link_fixed_joint_lump__right_tire_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.035</length>
+            <radius>0.055</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Black</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.01 0.01 0.01 1</specular>
+        </material>
+      </visual>
+      <visual name="right_wheel_link_fixed_joint_lump__right_rim_outer_visual_1">
+        <pose>0 0 0.001 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.038</length>
+            <radius>0.04</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="right_wheel_link_fixed_joint_lump__right_hub_center_visual_2">
+        <pose>0 0 0.003 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.041</length>
+            <radius>0.015</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.08 0.08 0.09 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="right_wheel_link_fixed_joint_lump__right_wheel_hub_accent_link_visual_3">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.026</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Blue</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+          <ambient>0.00 0.42 1.00 1</ambient>
+          <diffuse>0.00 0.42 1.00 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+    <static>0</static>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <namespace>/</namespace>
+      </ros>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.36</wheel_separation>
+      <wheel_diameter>0.11</wheel_diameter>
+      <max_wheel_torque>1.8</max_wheel_torque>
+      <max_wheel_acceleration>1.2</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_odom>1</publish_odom>
+      <publish_odom_tf>1</publish_odom_tf>
+      <publish_wheel_tf>0</publish_wheel_tf>
+    </plugin>
+  </model>
+</sdf>

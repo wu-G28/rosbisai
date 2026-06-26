@@ -44,7 +44,7 @@ class CoreAreaRecognizer(Node):
         self.image_sub = self.create_subscription(
             Image, self.camera_topic, self.image_callback, 10)
         self.odom_sub = self.create_subscription(
-            Odometry, '/rescue_vehicle/odom', self.odom_callback, 10)
+            Odometry, '/odom', self.odom_callback, 10)
         self.tag_sub = self.create_subscription(
             String, '/competition/tag_detected', self.tag_callback, 10)
 

@@ -1,0 +1,430 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="c15_rescue_robot">
+  <xacro:property name="base_length" value="0.34"/>
+  <xacro:property name="base_width" value="0.32"/>
+  <xacro:property name="base_height" value="0.16"/>
+  <xacro:property name="wheel_radius" value="0.055"/>
+  <xacro:property name="wheel_width" value="0.035"/>
+  <xacro:property name="bumper_height" value="0.14"/>
+  <xacro:property name="bumper_thickness" value="0.045"/>
+
+  <link name="base_link">
+    <visual name="lower_chassis">
+      <origin xyz="-0.01 0 0.065"/>
+      <geometry><box size="0.30 0.27 0.09"/></geometry>
+      <material name="body_black"><color rgba="0.02 0.02 0.02 1"/></material>
+    </visual>
+    <visual name="upper_deck">
+      <origin xyz="-0.03 0 0.135"/>
+      <geometry><box size="0.22 0.20 0.055"/></geometry>
+      <material name="body_black"><color rgba="0.02 0.02 0.02 1"/></material>
+    </visual>
+    <visual name="front_hood">
+      <origin xyz="0.105 0 0.132" rpy="0 -0.18 0"/>
+      <geometry><box size="0.12 0.22 0.045"/></geometry>
+      <material name="body_black"><color rgba="0.02 0.02 0.02 1"/></material>
+    </visual>
+    <visual name="rear_deck">
+      <origin xyz="-0.135 0 0.115" rpy="0 0.12 0"/>
+      <geometry><box size="0.07 0.22 0.045"/></geometry>
+      <material name="body_black"><color rgba="0.02 0.02 0.02 1"/></material>
+    </visual>
+    <visual name="top_armor_panel">
+      <origin xyz="-0.035 0 0.168"/>
+      <geometry><box size="0.18 0.16 0.012"/></geometry>
+      <material name="panel_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <visual name="front_face_panel">
+      <origin xyz="0.151 0 0.095"/>
+      <geometry><box size="0.006 0.23 0.075"/></geometry>
+      <material name="panel_gray"><color rgba="0.18 0.18 0.20 1"/></material>
+    </visual>
+    <visual name="left_side_panel">
+      <origin xyz="0.015 0.138 0.085"/>
+      <geometry><box size="0.22 0.006 0.055"/></geometry>
+      <material name="panel_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <visual name="right_side_panel">
+      <origin xyz="0.015 -0.138 0.085"/>
+      <geometry><box size="0.22 0.006 0.055"/></geometry>
+      <material name="panel_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <visual name="screw_fl">
+      <origin xyz="0.105 0.070 0.176"/>
+      <geometry><cylinder radius="0.006" length="0.004"/></geometry>
+      <material name="body_black"><color rgba="0.0 0.0 0.0 1"/></material>
+    </visual>
+    <visual name="screw_fr">
+      <origin xyz="0.105 -0.070 0.176"/>
+      <geometry><cylinder radius="0.006" length="0.004"/></geometry>
+      <material name="body_black"><color rgba="0.0 0.0 0.0 1"/></material>
+    </visual>
+    <visual name="screw_rl">
+      <origin xyz="-0.125 0.070 0.176"/>
+      <geometry><cylinder radius="0.006" length="0.004"/></geometry>
+      <material name="body_black"><color rgba="0.0 0.0 0.0 1"/></material>
+    </visual>
+    <visual name="screw_rr">
+      <origin xyz="-0.125 -0.070 0.176"/>
+      <geometry><cylinder radius="0.006" length="0.004"/></geometry>
+      <material name="body_black"><color rgba="0.0 0.0 0.0 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.09"/>
+      <geometry><box size="${base_length} ${base_width} ${base_height}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.09"/>
+      <mass value="3.0"/>
+      <inertia ixx="0.025" ixy="0" ixz="0" iyy="0.030" iyz="0" izz="0.035"/>
+    </inertial>
+  </link>
+
+  <link name="left_wheel_link">
+    <visual name="left_tire">
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      <material name="tire_black"><color rgba="0.01 0.01 0.01 1"/></material>
+    </visual>
+    <visual name="left_rim_outer">
+      <origin xyz="0 0 0.001"/>
+      <geometry><cylinder radius="0.040" length="0.038"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <visual name="left_hub_center">
+      <origin xyz="0 0 0.003"/>
+      <geometry><cylinder radius="0.015" length="0.041"/></geometry>
+      <material name="hub_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <collision><geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry></collision>
+    <inertial><mass value="0.25"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0 0.18 0.055" rpy="1.5708 0 0"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+
+  <link name="left_wheel_hub_accent_link">
+    <visual>
+      <geometry><cylinder radius="0.026" length="0.040"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="left_wheel_hub_accent_joint" type="fixed">
+    <parent link="left_wheel_link"/>
+    <child link="left_wheel_hub_accent_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual name="right_tire">
+      <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      <material name="tire_black"><color rgba="0.01 0.01 0.01 1"/></material>
+    </visual>
+    <visual name="right_rim_outer">
+      <origin xyz="0 0 0.001"/>
+      <geometry><cylinder radius="0.040" length="0.038"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <visual name="right_hub_center">
+      <origin xyz="0 0 0.003"/>
+      <geometry><cylinder radius="0.015" length="0.041"/></geometry>
+      <material name="hub_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <collision><geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry></collision>
+    <inertial><mass value="0.25"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0 -0.18 0.055" rpy="1.5708 0 0"/>
+    <axis xyz="0 0 -1"/>
+  </joint>
+
+  <link name="right_wheel_hub_accent_link">
+    <visual>
+      <geometry><cylinder radius="0.026" length="0.040"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="right_wheel_hub_accent_joint" type="fixed">
+    <parent link="right_wheel_link"/>
+    <child link="right_wheel_hub_accent_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <link name="push_plate_link">
+    <visual name="front_bumper_roller">
+      <origin xyz="0.005 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.34"/></geometry>
+      <material name="bumper_black"><color rgba="0.02 0.02 0.02 1"/></material>
+    </visual>
+    <collision name="bumper_center_collision">
+      <origin xyz="0.015 0 0"/>
+      <geometry><box size="${bumper_thickness} 0.24 ${bumper_height}"/></geometry>
+    </collision>
+    <collision name="bumper_left_arc_collision">
+      <origin xyz="-0.006 0.14 0" rpy="0 0 0.35"/>
+      <geometry><box size="${bumper_thickness} 0.10 ${bumper_height}"/></geometry>
+    </collision>
+    <collision name="bumper_right_arc_collision">
+      <origin xyz="-0.006 -0.14 0" rpy="0 0 -0.35"/>
+      <geometry><box size="${bumper_thickness} 0.10 ${bumper_height}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.35"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/>
+    </inertial>
+  </link>
+  <joint name="push_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="push_plate_link"/>
+    <origin xyz="0.185 0 0.10"/>
+  </joint>
+
+  <link name="lidar_link">
+    <visual name="lidar_lower_body">
+      <origin xyz="0 0 -0.014"/>
+      <geometry><cylinder radius="0.045" length="0.022"/></geometry>
+      <material name="hub_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <visual name="lidar_blue_ring">
+      <origin xyz="0 0 0"/>
+      <geometry><cylinder radius="0.047" length="0.006"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <visual name="lidar_upper_body">
+      <origin xyz="0 0 0.014"/>
+      <geometry><cylinder radius="0.044" length="0.022"/></geometry>
+      <material name="hub_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.06 0 0.22"/>
+  </joint>
+
+  <link name="lidar_blue_ring_accent_link">
+    <visual>
+      <geometry><cylinder radius="0.047" length="0.006"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.005"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="lidar_blue_ring_accent_joint" type="fixed">
+    <parent link="lidar_link"/>
+    <child link="lidar_blue_ring_accent_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <link name="camera_link">
+    <visual name="camera_case">
+      <geometry><box size="0.055 0.034 0.034"/></geometry>
+      <material name="panel_gray"><color rgba="0.18 0.18 0.20 1"/></material>
+    </visual>
+    <visual name="camera_glass_panel">
+      <origin xyz="0.030 0 0"/>
+      <geometry><box size="0.004 0.026 0.022"/></geometry>
+      <material name="camera_glass"><color rgba="0.02 0.08 0.12 0.65"/></material>
+    </visual>
+    <visual name="camera_lens">
+      <origin xyz="0.034 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.010" length="0.006"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.145 0 0.205" rpy="0 0.05 0"/>
+  </joint>
+
+  <link name="camera_lens_accent_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.012" length="0.006"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.005"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="camera_lens_accent_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_lens_accent_link"/>
+    <origin xyz="0.035 0 0"/>
+  </joint>
+
+  <link name="camera_sensor_link">
+    <inertial><mass value="0.001"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="camera_sensor_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_sensor_link"/>
+    <origin xyz="0.040 0 0"/>
+  </joint>
+
+  <link name="front_led_bar_link">
+    <visual>
+      <geometry><box size="0.006 0.16 0.008"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="front_led_bar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_led_bar_link"/>
+    <origin xyz="0.168 0 0.145"/>
+  </joint>
+
+  <link name="left_side_led_link">
+    <visual>
+      <geometry><box size="0.12 0.006 0.008"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="left_side_led_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_side_led_link"/>
+    <origin xyz="0.025 0.163 0.105"/>
+  </joint>
+
+  <link name="right_side_led_link">
+    <visual>
+      <geometry><box size="0.12 0.006 0.008"/></geometry>
+      <material name="rim_blue"><color rgba="0.0 0.42 1.0 1"/></material>
+    </visual>
+    <inertial><mass value="0.01"/><inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/></inertial>
+  </link>
+  <joint name="right_side_led_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_side_led_link"/>
+    <origin xyz="0.025 -0.163 0.105"/>
+  </joint>
+
+  <link name="lidar_platform_link">
+    <visual>
+      <geometry><box size="0.16 0.12 0.012"/></geometry>
+      <material name="panel_dark"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <inertial><mass value="0.05"/><inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/></inertial>
+  </link>
+  <joint name="lidar_platform_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_platform_link"/>
+    <origin xyz="0.06 0 0.185"/>
+  </joint>
+
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros><namespace>/</namespace></ros>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.36</wheel_separation>
+      <wheel_diameter>0.11</wheel_diameter>
+      <max_wheel_torque>1.8</max_wheel_torque>
+      <max_wheel_acceleration>1.2</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="left_wheel_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="right_wheel_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="push_plate_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <material>Gazebo/DarkGrey</material>
+    <sensor name="front_lidar" type="ray">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+        <range><min>0.05</min><max>8.0</max><resolution>0.01</resolution></range>
+      </ray>
+      <plugin name="gazebo_ros_laser" filename="libgazebo_ros_ray_sensor.so">
+        <ros><remapping>~/out:=scan</remapping></ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <gazebo reference="camera_sensor_link">
+    <sensor name="rgbd_camera" type="depth">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <camera>
+        <horizontal_fov>1.0472</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.005</near><far>6.00</far></clip>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <remapping>~/image_raw:=/camera/color/image_raw</remapping>
+          <remapping>~/depth/image_raw:=/camera/depth/image_raw</remapping>
+          <remapping>~/camera_info:=/camera/camera_info</remapping>
+          <remapping>~/depth/camera_info:=/camera/depth/camera_info</remapping>
+          <remapping>~/points:=/camera/points</remapping>
+        </ros>
+        <frame_name>camera_sensor_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="front_led_bar_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="left_side_led_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="right_side_led_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="lidar_platform_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <gazebo reference="left_wheel_hub_accent_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="right_wheel_hub_accent_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="camera_lens_accent_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="lidar_blue_ring_accent_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+</robot>

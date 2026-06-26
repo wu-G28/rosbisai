@@ -1,0 +1,30 @@
+# ROS 2 / colcon build products
+build/
+install/
+log/
+
+# Python caches and packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ROS / Gazebo runtime state
+.ros/
+.gazebo/
+*.log
+*.bag
+*.db3
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+~$*

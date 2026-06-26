@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="c15_factory_rescue">
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so"/>
+
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <real_time_factor>1.0</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>80</iters>
+          <sor>1.0</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.4 -1.0</direction>
+    </light>
+
+    <scene>
+      <ambient>0.58 0.58 0.58 1</ambient>
+      <background>0.70 0.72 0.74 1</background>
+      <shadows>false</shadows>
+      <grid>true</grid>
+    </scene>
+
+    <model name="factory_floor">
+      <static>true</static>
+      <link name="floor">
+        <visual name="visual">
+          <geometry><box><size>3.0 3.0 0.02</size></box></geometry>
+          <material>
+            <ambient>0.70 0.70 0.70 1</ambient>
+            <diffuse>0.70 0.70 0.70 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>3.0 3.0 0.02</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction>
+          </surface>
+        </collision>
+      </link>
+    </model>
+
+    <model name="start_area_blue">
+      <static>true</static>
+      <pose>-0.95 -1.22 0.016 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.0 0.45 0.01</size></box></geometry>
+          <material>
+            <ambient>0.05 0.30 0.95 1</ambient>
+            <diffuse>0.05 0.30 0.95 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="core_area_tint">
+      <static>true</static>
+      <pose>0.55 -0.55 0.018 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.9 1.9 0.01</size></box></geometry>
+          <material>
+            <ambient>0.96 0.93 0.78 1</ambient>
+            <diffuse>0.96 0.93 0.78 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_walls">
+      <static>true</static>
+      <link name="top_wall">
+        <pose>0 1.5 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>3.0 0.06 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3.0 0.06 0.35</size></box></geometry><material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.92 0.92 0.90 1</diffuse></material></visual>
+      </link>
+      <link name="bottom_wall">
+        <pose>0 -1.5 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>3.0 0.06 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3.0 0.06 0.35</size></box></geometry><material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.92 0.92 0.90 1</diffuse></material></visual>
+      </link>
+      <link name="left_wall">
+        <pose>-1.5 0 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.06 3.0 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.06 3.0 0.35</size></box></geometry><material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.92 0.92 0.90 1</diffuse></material></visual>
+      </link>
+      <link name="right_wall">
+        <pose>1.5 0 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.06 3.0 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.06 3.0 0.35</size></box></geometry><material><ambient>0.92 0.92 0.90 1</ambient><diffuse>0.92 0.92 0.90 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="core_walls_with_entry">
+      <static>true</static>
+      <link name="core_left_wall">
+        <pose>-0.4 -0.55 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.10 1.90 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.10 1.90 0.35</size></box></geometry><material><ambient>0.34 0.34 0.34 1</ambient><diffuse>0.34 0.34 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="core_top_left_wall">
+        <pose>-0.25 0.4 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.30 0.10 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.30 0.10 0.35</size></box></geometry><material><ambient>0.34 0.34 0.34 1</ambient><diffuse>0.34 0.34 0.34 1</diffuse></material></visual>
+      </link>
+      <link name="core_top_right_wall">
+        <pose>0.95 0.4 0.175 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.10 0.10 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.10 0.10 0.35</size></box></geometry><material><ambient>0.34 0.34 0.34 1</ambient><diffuse>0.34 0.34 0.34 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="entry_obstacle_red_30cm">
+      <static>false</static>
+      <pose>0.15 0.55 0.15 0 0 0</pose>
+      <self_collide>false</self_collide>
+      <link name="link">
+        <inertial>
+          <mass>1.0</mass>
+          <inertia>
+            <ixx>0.015</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.015</iyy>
+            <iyz>0</iyz>
+            <izz>0.015</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.30 0.30 0.30</size></box></geometry>
+          <surface>
+            <friction><ode><mu>0.45</mu><mu2>0.45</mu2></ode></friction>
+            <contact><ode><kp>100000</kp><kd>10</kd><max_vel>0.10</max_vel><min_depth>0.001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.30 0.30 0.30</size></box></geometry>
+          <material><ambient>0.95 0.05 0.05 1</ambient><diffuse>0.95 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="hazard_sign_h1_fire">
+      <static>true</static>
+      <pose>-1.464 -0.45 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.012 0.22 0.22</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/H1Fire</name></script></material></visual>
+      </link>
+    </model>
+    <model name="hazard_sign_h2_smoke">
+      <static>true</static>
+      <pose>-0.456 0.29 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.012 0.22 0.22</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/H2Smoke</name></script></material></visual>
+      </link>
+    </model>
+    <model name="hazard_sign_h3_leak">
+      <static>true</static>
+      <pose>-1.464 1.05 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.012 0.22 0.22</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/H3Leak</name></script></material></visual>
+      </link>
+    </model>
+    <model name="hazard_sign_h4_electric">
+      <static>true</static>
+      <pose>-0.10 1.464 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.22 0.012 0.22</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/H4Electric</name></script></material></visual>
+      </link>
+    </model>
+    <model name="hazard_sign_h5_collapse">
+      <static>true</static>
+      <pose>1.10 1.464 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.22 0.012 0.22</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/H5Collapse</name></script></material></visual>
+      </link>
+    </model>
+
+    <model name="core_sign_c1_tag11">
+      <static>true</static>
+      <pose>0.15 -1.464 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.20 0.012 0.20</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/C1Tag11</name></script></material></visual>
+      </link>
+    </model>
+    <model name="core_sign_c2_tag12">
+      <static>true</static>
+      <pose>1.00 -1.464 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.20 0.012 0.20</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/C2Tag12</name></script></material></visual>
+      </link>
+    </model>
+    <model name="core_sign_c3_tag13">
+      <static>true</static>
+      <pose>1.464 -0.85 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.012 0.20 0.20</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/C3Tag13</name></script></material></visual>
+      </link>
+    </model>
+    <model name="core_sign_c4_tag14">
+      <static>true</static>
+      <pose>1.464 0.20 0.20 0 0 0</pose>
+      <link name="link">
+        <visual name="sign_panel"><cast_shadows>false</cast_shadows><geometry><box><size>0.012 0.20 0.20</size></box></geometry><material><script><uri>model://c15_rebuild_signs/materials/scripts</uri><uri>model://c15_rebuild_signs/materials/textures</uri><name>C15RebuildSigns/C4Tag14</name></script></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

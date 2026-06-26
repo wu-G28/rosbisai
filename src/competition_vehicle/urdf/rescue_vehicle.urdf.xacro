@@ -20,7 +20,9 @@
 
   <link name="base_link">
     <visual><geometry><box size="0.28 0.2 0.06"/></geometry><origin xyz="0 0 0.05" rpy="0 0 0"/></visual>
-    <collision><geometry><box size="0.28 0.2 0.06"/></geometry><origin xyz="0 0 0.05" rpy="0 0 0"/></collision>
+    <collision><geometry><box size="0.28 0.2 0.06"/></geometry><origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <surface><friction><ode><mu>0.01</mu><mu2>0.01</mu2></ode></friction></surface>
+    </collision>
     <xacro:box_inertial mass="3.0" x="0.28" y="0.2" z="0.06"/>
   </link>
 
@@ -34,6 +36,8 @@
   <link name="front_bumper">
     <visual><geometry><box size="0.02 0.24 0.05"/></geometry></visual>
     <collision><geometry><box size="0.02 0.24 0.05"/></geometry></collision>
+      <surface><friction><ode><mu>0.01</mu><mu2>0.01</mu2></ode></friction></surface>
+    </collision>
     <xacro:box_inertial mass="0.3" x="0.02" y="0.24" z="0.05"/>
   </link>
   <joint name="front_bumper_joint" type="fixed"><parent link="base_link"/><child link="front_bumper"/><origin xyz="0.15 0 0.05" rpy="0 0 0"/></joint>
@@ -42,7 +46,7 @@
     <link name="${name}_wheel_link">
       <visual><geometry><cylinder radius="0.04" length="0.02"/></geometry><origin rpy="1.5708 0 0"/></visual>
       <collision><geometry><cylinder radius="0.04" length="0.02"/></geometry><origin rpy="1.5708 0 0"/>
-        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+        <surface><friction><ode><mu>5.0</mu><mu2>5.0</mu2></ode></friction></surface>
       </collision>
       <xacro:cyl_inertial mass="0.1" r="0.04" l="0.02"/>
     </link>
@@ -65,8 +69,7 @@
     </joint>
   </xacro:macro>
 
-  <xacro:wheel_free name="left_front"   reflect_x="1"  reflect_y="1"/>
-  <xacro:wheel_free name="right_front"  reflect_x="-1" reflect_y="1"/>
+  <!-- 只有2个驱动轮, 参考项目设计 -->
   <xacro:wheel_driven name="left_rear"  reflect_x="1"  reflect_y="-1"/>
   <xacro:wheel_driven name="right_rear" reflect_x="-1" reflect_y="-1"/>
 
@@ -103,7 +106,7 @@
 
   <gazebo>
     <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
-      <ros><namespace>rescue_vehicle</namespace></ros>
+      <ros><namespace>/</namespace></ros>
       <update_rate>50</update_rate>
       <left_joint>left_rear_wheel_joint</left_joint>
       <right_joint>right_rear_wheel_joint</right_joint>
@@ -125,8 +128,6 @@
     <plugin name="joint_state_pub" filename="libgazebo_ros_joint_state_publisher.so">
       <ros><namespace>rescue_vehicle</namespace></ros>
       <update_rate>50</update_rate>
-      <joint_name>left_front_wheel_joint</joint_name>
-      <joint_name>right_front_wheel_joint</joint_name>
       <joint_name>left_rear_wheel_joint</joint_name>
       <joint_name>right_rear_wheel_joint</joint_name>
     </plugin>

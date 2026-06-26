@@ -1,0 +1,46 @@
+vision:
+  mode: opencv_template_first
+  yolo_enabled: false
+  yolo_model_path: ""
+  image_topic: /camera/color/image_raw
+  depth_topic: /camera/depth/image_raw
+  camera_info_topic: /camera/camera_info
+  output_topic: /factory_vision/primary_targets
+  debug_topic: /factory_vision/debug_image
+  min_confirm_count: 3
+  color_tolerance: 35
+  min_area_px: 500
+  merge_distance: 0.25
+  confidence:
+    primary: 0.60
+    core: 0.60
+    obstacle: 0.65
+  primary_templates:
+    H1:
+      class_name: h1_fire
+      display_name: H1 fire
+      rgb: [218, 38, 24]
+    H2:
+      class_name: h2_smoke
+      display_name: H2 smoke
+      rgb: [86, 92, 102]
+    H3:
+      class_name: h3_leak
+      display_name: H3 leak
+      rgb: [30, 120, 210]
+    H4:
+      class_name: h4_electric
+      display_name: H4 electric
+      rgb: [238, 180, 28]
+    H5:
+      class_name: h5_collapse
+      display_name: H5 collapse
+      rgb: [115, 76, 45]
+
+apriltag:
+  family: tag36h11
+  detection_topic: /apriltag/detections
+  marker_topic: /factory_vision/core_target_markers
+  marker_frame: map
+  min_stable_count: 3
+  keep_last_pose_on_loss: true

@@ -1,0 +1,11 @@
+classes:
+  0: h1_fire
+  1: h2_smoke
+  2: h3_leak
+  3: h4_electric
+  4: h5_collapse
+  5: core_fire
+  6: core_victim
+  7: core_leak
+  8: core_danger
+  9: blocking_obstacle

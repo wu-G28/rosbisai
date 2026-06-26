@@ -41,11 +41,11 @@ class MissionController(Node):
         self.obstacle_pushed = False
         self.last_yaw_log = 0.0
 
-        self.odom_sub = self.create_subscription(Odometry, '/rescue_vehicle/odom', self.odom_cb, 10)
+        self.odom_sub = self.create_subscription(Odometry, '/odom', self.odom_cb, 10)
         self.cmd_sub = self.create_subscription(String, '/competition/command', self.command_cb, 10)
         self.hazard_sub = self.create_subscription(String, '/competition/hazard_detected', self.hazard_cb, 10)
         self.tag_sub = self.create_subscription(String, '/competition/tag_detected', self.tag_cb, 10)
-        self.cmd_pub = self.create_publisher(Twist, '/rescue_vehicle/cmd_vel', 10)
+        self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.timer = self.create_timer(0.1, self.control_loop)
 
         self.get_logger().info('=' * 60)

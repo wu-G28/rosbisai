@@ -27,7 +27,7 @@ class PositionMonitor(Node):
         self.scan_sub = self.create_subscription(
             LaserScan, '/rescue_vehicle/scan', self.scan_cb, 10)
         self.odom_sub = self.create_subscription(
-            Odometry, '/rescue_vehicle/odom', self.odom_cb, 10)
+            Odometry, '/odom', self.odom_cb, 10)
 
         # 每秒打印位置
         self.timer = self.create_timer(1.0, self.log_position)

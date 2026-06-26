@@ -17,7 +17,7 @@ import time
 class SteeringTest(Node):
     def __init__(self):
         super().__init__('steering_test')
-        self.pub = self.create_publisher(Twist, '/rescue_vehicle/cmd_vel', 10)
+        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.get_logger().info('=' * 60)
         self.get_logger().info('🔧 转向诊断工具')
         self.get_logger().info('=' * 60)

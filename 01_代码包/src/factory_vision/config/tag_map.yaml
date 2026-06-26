@@ -1,0 +1,17 @@
+apriltags:
+  11:
+    class_name: core_fire
+    display_name: Core fire
+    map_pose: [0.15, -1.47, 1.5708]
+  12:
+    class_name: core_victim
+    display_name: Core victim
+    map_pose: [1.00, -1.47, 1.5708]
+  13:
+    class_name: core_leak
+    display_name: Core leak
+    map_pose: [1.47, -0.85, 3.1416]
+  14:
+    class_name: core_danger
+    display_name: Core danger
+    map_pose: [1.47, 0.20, 3.1416]
