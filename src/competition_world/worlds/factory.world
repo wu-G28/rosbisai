@@ -1,0 +1,529 @@
+<?xml version="1.0" ?>
+<!--
+  科目一：事故勘探与处理 - 3m×3m 微型工厂仿真世界
+
+  布局 (坐标系: X右 Y上, 原点在左下角):
+  ┌─────────────────────────┐ Y=3.0
+  │   Arena 外墙             │
+  │  ┌─────────────────────┐ │
+  │  │     2m × 2m 隔间   │ │ Y=1.0+2.0=3.0
+  │  │     救援室         │ │
+  │  │                    │ │
+  │  │          ╔══╗      │ │
+  │  │  0.5m门 →║▓▓║      │ │ ← 门在左墙, 障碍物0.3m³在门正中
+  │  │          ╚══╝      │ │
+  │  └─────────────────────┘ │ Y=1.0
+  │                          │
+  │    1.0m 宽走廊           │
+  │                          │
+  │        🚗 起点区         │
+  └─────────────────────────┘ Y=0
+  X=0                       X=3.0
+-->
+<sdf version="1.7">
+  <world name="factory_world">
+
+    <!-- ==================== 物理引擎配置 ==================== -->
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so"/>
+
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <real_time_factor>1.0</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>80</iters>
+          <sor>1.0</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <!-- ==================== 场景光照 ==================== -->
+    <scene>
+      <ambient>0.5 0.5 0.5 1.0</ambient>
+      <background>0.3 0.4 0.5 1.0</background>
+      <shadows>false</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <light name="sun" type="directional">
+      <pose>1.5 1.5 5 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1.0</diffuse>
+      <specular>0.2 0.2 0.2 1.0</specular>
+      <direction>0 0 -1</direction>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- ==================== 地面 (3m × 3m) ==================== -->
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>1.5 1.5 0 0 0 0</pose>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <box>
+              <size>3.0 3.0 0.005</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <box>
+              <size>3.0 3.0 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--                    Arena 外围墙 (3m × 3m)                     -->
+    <!--  墙厚 0.05m, 高 1.2m (缩微工厂比例)                          -->
+    <!-- ============================================================ -->
+
+    <!-- 下墙 (Y=0) -->
+    <model name="wall_arena_bottom">
+      <static>true</static>
+      <pose>1.5 0.0 0.6 0 0 0</pose>
+      <link name="wall_ab_link">
+        <collision name="wall_ab_col">
+          <geometry><box><size>3.05 0.05 1.2</size></box></geometry>
+        </collision>
+        <visual name="wall_ab_vis">
+          <geometry><box><size>3.05 0.05 1.2</size></box></geometry>
+          <material>
+            <ambient>0.6 0.6 0.65 1.0</ambient>
+            <diffuse>0.65 0.65 0.7 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 上墙 (Y=3.0) -->
+    <model name="wall_arena_top">
+      <static>true</static>
+      <pose>1.5 3.0 0.6 0 0 0</pose>
+      <link name="wall_at_link">
+        <collision name="wall_at_col">
+          <geometry><box><size>3.05 0.05 1.2</size></box></geometry>
+        </collision>
+        <visual name="wall_at_vis">
+          <geometry><box><size>3.05 0.05 1.2</size></box></geometry>
+          <material>
+            <ambient>0.6 0.6 0.65 1.0</ambient>
+            <diffuse>0.65 0.65 0.7 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 左墙 (X=0) -->
+    <model name="wall_arena_left">
+      <static>true</static>
+      <pose>0.0 1.5 0.6 0 0 0</pose>
+      <link name="wall_al_link">
+        <collision name="wall_al_col">
+          <geometry><box><size>0.05 3.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="wall_al_vis">
+          <geometry><box><size>0.05 3.0 1.2</size></box></geometry>
+          <material>
+            <ambient>0.6 0.6 0.65 1.0</ambient>
+            <diffuse>0.65 0.65 0.7 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 右墙 (X=3.0) -->
+    <model name="wall_arena_right">
+      <static>true</static>
+      <pose>3.0 1.5 0.6 0 0 0</pose>
+      <link name="wall_ar_link">
+        <collision name="wall_ar_col">
+          <geometry><box><size>0.05 3.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="wall_ar_vis">
+          <geometry><box><size>0.05 3.0 1.2</size></box></geometry>
+          <material>
+            <ambient>0.6 0.6 0.65 1.0</ambient>
+            <diffuse>0.65 0.65 0.7 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--           2m × 2m 隔间（救援室）- 位于右上角                    -->
+    <!--  房间范围: X[1.0, 3.0], Y[1.0, 3.0]                         -->
+    <!--  墙厚 0.05m, 高 1.0m（略低于外墙）                            -->
+    <!-- ============================================================ -->
+
+    <!-- 房间下墙 (Y=1.0, X从1.0到3.0 - 实心, 没有门) -->
+    <model name="wall_room_bottom">
+      <static>true</static>
+      <pose>2.0 1.0 0.5 0 0 0</pose>
+      <link name="wall_rb_link">
+        <collision name="wall_rb_col">
+          <geometry><box><size>2.0 0.05 1.0</size></box></geometry>
+        </collision>
+        <visual name="wall_rb_vis">
+          <geometry><box><size>2.05 0.05 1.0</size></box></geometry>
+          <material>
+            <ambient>0.75 0.7 0.6 1.0</ambient>
+            <diffuse>0.8 0.75 0.65 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 房间左墙下段: Y[1.0, 1.75], X=1.0 (门下方墙体) -->
+    <model name="wall_room_left_lower">
+      <static>true</static>
+      <pose>1.0 1.375 0.5 0 0 0</pose>
+      <link name="wall_rll_link">
+        <collision name="wall_rll_col">
+          <geometry><box><size>0.05 0.75 1.0</size></box></geometry>
+        </collision>
+        <visual name="wall_rll_vis">
+          <geometry><box><size>0.05 0.75 1.0</size></box></geometry>
+          <material>
+            <ambient>0.75 0.7 0.6 1.0</ambient>
+            <diffuse>0.8 0.75 0.65 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 房间左墙上段: Y[2.25, 3.0], X=1.0 (门上方墙体) -->
+    <model name="wall_room_left_upper">
+      <static>true</static>
+      <pose>1.0 2.625 0.5 0 0 0</pose>
+      <link name="wall_rlu_link">
+        <collision name="wall_rlu_col">
+          <geometry><box><size>0.05 0.75 1.0</size></box></geometry>
+        </collision>
+        <visual name="wall_rlu_vis">
+          <geometry><box><size>0.05 0.75 1.0</size></box></geometry>
+          <material>
+            <ambient>0.75 0.7 0.6 1.0</ambient>
+            <diffuse>0.8 0.75 0.65 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 门框顶部横梁 -->
+    <model name="door_header">
+      <static>true</static>
+      <pose>1.0 2.0 0.95 0 0 0</pose>
+      <link name="door_header_link">
+        <visual name="door_header_vis">
+          <geometry><box><size>0.05 0.50 0.08</size></box></geometry>
+          <material>
+            <ambient>0.5 0.4 0.3 1.0</ambient>
+            <diffuse>0.55 0.45 0.35 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--         障碍物方块 (0.3m × 0.3m × 0.3m) 堵在门正中           -->
+    <!--        黄黑警示标志                                          -->
+    <!-- ============================================================ -->
+    <model name="obstacle_block">
+      <static>false</static>
+      <pose>1.0 2.0 0.15 0 0 0</pose>
+      <link name="obstacle_link">
+        <inertial>
+          <mass>3.0</mass>
+          <inertia>
+            <ixx>0.045</ixx> <ixy>0</ixy> <ixz>0</ixz>
+            <iyy>0.045</iyy> <iyz>0</iyz>
+            <izz>0.045</izz>
+          </inertia>
+        </inertial>
+        <collision name="obstacle_col">
+          <geometry>
+            <box><size>0.3 0.3 0.3</size></box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.4</mu><mu2>0.4</mu2></ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.1</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+
+        <!-- 主体：黄色立方体 -->
+        <visual name="obstacle_body">
+          <geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material>
+            <ambient>0.9 0.75 0.1 1.0</ambient>
+            <diffuse>0.95 0.8 0.15 1.0</diffuse>
+            <specular>0.1 0.1 0.1 1.0</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--       初级灾害标识 (5个, 走廊区, 不同颜色代表不同灾害类型)       -->
+    <!-- ============================================================ -->
+
+    <!-- 灾害A-火灾(红): (1.7, 0.1) - 下墙，面朝北 -->
+    <model name="hazard_corridor_1">
+      <static>true</static>
+      <pose>1.7 0.05 0.5 0 0 0</pose>
+      <link name="hc1_link">
+        <visual name="hc1_body">
+          <geometry><box><size>0.15 0.005 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.1 0.1 1.0</ambient>
+            <diffuse>0.95 0.15 0.15 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害B-爆炸(橙): (1.1, 0.9) - 房间下墙外侧，面朝南 -->
+    <model name="hazard_corridor_2">
+      <static>true</static>
+      <pose>1.1 0.95 0.5 0 3.1416 0</pose>
+      <link name="hc2_link">
+        <visual name="hc2_body">
+          <geometry><box><size>0.15 0.005 0.1</size></box></geometry>
+          <material>
+            <ambient>0.9 0.5 0.05 1.0</ambient>
+            <diffuse>0.95 0.55 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hc2_border">
+          <geometry><box><size>0.16 0.003 0.11</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.05 0.05 0.05 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害C-触电(黄): (0.3, 0.1) - 下墙左端，面朝北 -->
+    <model name="hazard_corridor_3">
+      <static>true</static>
+      <pose>0.3 0.05 0.5 0 0 0</pose>
+      <link name="hc3_link">
+        <visual name="hc3_body">
+          <geometry><box><size>0.15 0.005 0.1</size></box></geometry>
+          <material>
+            <ambient>0.85 0.8 0.05 1.0</ambient>
+            <diffuse>0.9 0.85 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hc3_border">
+          <geometry><box><size>0.16 0.003 0.11</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.05 0.05 0.05 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害D-中毒(绿): (0.1, 1.4) - 左墙，面朝东 -->
+    <model name="hazard_corridor_4">
+      <static>true</static>
+      <pose>0.05 1.4 0.5 0 0 1.5708</pose>
+      <link name="hc4_link">
+        <visual name="hc4_body">
+          <geometry><box><size>0.15 0.005 0.1</size></box></geometry>
+          <material>
+            <ambient>0.05 0.75 0.15 1.0</ambient>
+            <diffuse>0.1 0.8 0.2 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hc4_border">
+          <geometry><box><size>0.16 0.003 0.11</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.05 0.05 0.05 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害E-坍塌(蓝): (0.1, 2.7) - 左墙上部，面朝东 -->
+    <model name="hazard_corridor_5">
+      <static>true</static>
+      <pose>0.05 2.7 0.5 0 0 1.5708</pose>
+      <link name="hc5_link">
+        <visual name="hc5_body">
+          <geometry><box><size>0.15 0.005 0.1</size></box></geometry>
+          <material>
+            <ambient>0.1 0.25 0.8 1.0</ambient>
+            <diffuse>0.15 0.3 0.85 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hc5_border">
+          <geometry><box><size>0.16 0.003 0.11</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.05 0.05 0.05 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--           核心灾害标识 (4个, 红色, 房间内部)                    -->
+    <!-- ============================================================ -->
+
+    <!-- 灾害1: (2.9, 1.5) - 右墙，面朝西（房间内） -->
+    <model name="hazard_sign_1">
+      <static>true</static>
+      <pose>2.95 1.5 0.5 0 0 1.5708</pose>
+      <link name="hazard1_link">
+        <visual name="hazard1_body">
+          <geometry><box><size>0.18 0.005 0.12</size></box></geometry>
+          <material>
+            <ambient>0.85 0.15 0.1 1.0</ambient>
+            <diffuse>0.9 0.2 0.15 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hazard1_border">
+          <geometry><box><size>0.19 0.003 0.13</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.15 0.15 0.15 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害2: (2.9, 2.5) - 右墙，面朝西（房间内） -->
+    <model name="hazard_sign_2">
+      <static>true</static>
+      <pose>2.95 2.5 0.5 0 0 1.5708</pose>
+      <link name="hazard2_link">
+        <visual name="hazard2_body">
+          <geometry><box><size>0.18 0.005 0.12</size></box></geometry>
+          <material>
+            <ambient>0.85 0.15 0.1 1.0</ambient>
+            <diffuse>0.9 0.2 0.15 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hazard2_border">
+          <geometry><box><size>0.19 0.003 0.13</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.15 0.15 0.15 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害3: (2.6, 2.9) - 上墙，面朝南（房间内） -->
+    <model name="hazard_sign_3">
+      <static>true</static>
+      <pose>2.6 2.95 0.5 0 0 0</pose>
+      <link name="hazard3_link">
+        <visual name="hazard3_body">
+          <geometry><box><size>0.18 0.005 0.12</size></box></geometry>
+          <material>
+            <ambient>0.85 0.15 0.1 1.0</ambient>
+            <diffuse>0.9 0.2 0.15 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hazard3_border">
+          <geometry><box><size>0.19 0.003 0.13</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.15 0.15 0.15 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 灾害4: (1.3, 2.9) - 上墙，面朝南（房间内） -->
+    <model name="hazard_sign_4">
+      <static>true</static>
+      <pose>1.3 2.95 0.5 0 0 0</pose>
+      <link name="hazard4_link">
+        <visual name="hazard4_body">
+          <geometry><box><size>0.18 0.005 0.12</size></box></geometry>
+          <material>
+            <ambient>0.85 0.15 0.1 1.0</ambient>
+            <diffuse>0.9 0.2 0.15 1.0</diffuse>
+          </material>
+        </visual>
+        <visual name="hazard4_border">
+          <geometry><box><size>0.19 0.003 0.13</size></box></geometry>
+          <origin xyz="0 0.001 0" rpy="0 0 0"/>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.15 0.15 0.15 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================ -->
+    <!--           起点区 - 右下角, 面朝西                               -->
+    <!-- ============================================================ -->
+    <!-- 绿色地面标记 0.3m宽 × 0.5m长 -->
+    <model name="start_zone">
+      <static>true</static>
+      <pose>2.5 0.5 0.012 0 0 0</pose>
+      <link name="start_zone_link">
+        <visual name="start_zone_vis">
+          <geometry><box><size>0.3 0.5 0.006</size></box></geometry>
+          <material>
+            <ambient>0.0 0.8 0.0 1.0</ambient>
+            <diffuse>0.0 0.9 0.1 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+
+    <!-- ============================================================ -->
+    <!--                GUI 相机                                       -->
+    <!-- ============================================================ -->
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>1.5 -2 4 0 0.8 1.57</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

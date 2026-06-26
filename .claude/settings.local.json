@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/wu/ros2_ws/**)",
+      "Bash(colcon build *)",
+      "Bash(wsl --list --verbose)",
+      "Bash(wsl *)",
+      "Read(//mnt/c/Users/**)",
+      "Bash(cmd.exe *)",
+      "Bash(iconv -f UTF-8 -t UTF-8)",
+      "Bash(git config *)"
+    ]
+  }
+}

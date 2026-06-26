@@ -1,0 +1,88 @@
+# ============================================================
+# 科目一：事故勘探与处理 - 3m×3m 微型工厂比赛参数
+# ============================================================
+
+# --- 号码识别 ---
+number_recognizer:
+  ros__parameters:
+    confidence_threshold: 0.6
+    camera_topic: "/rescue_vehicle/rgb_camera/image_raw"
+    debug_display: true
+    target_numbers: ["01", "02", "03", "04", "05"]
+
+# --- AprilTag 检测 ---
+april_tag_detector:
+  ros__parameters:
+    camera_topic: "/rescue_vehicle/rgb_camera/image_raw"
+    camera_info_topic: "/rescue_vehicle/rgb_camera/camera_info"
+    tag_family: "tag36h11"
+    tag_size: 0.15           # 0.15m x 0.15m (匹配 world 文件)
+    decimate_factor: 1.0     # 小场景不需要降采样
+    blur_sigma: 0.0
+    debug_display: true
+
+# --- 障碍物推离 ---
+obstacle_pusher:
+  ros__parameters:
+    scan_topic: "/rescue_vehicle/scan"
+    cmd_vel_topic: "/rescue_vehicle/cmd_vel"
+    odom_topic: "/rescue_vehicle/odom"
+    command_topic: "/competition/command"
+    obstacle_distance_threshold: 0.6
+    obstacle_min_width: 0.15
+    obstacle_max_width: 0.5
+    push_speed: 0.15
+    approach_speed: 0.1
+    clearance_distance: 0.8
+
+# --- 3m × 3m 竞技场布局 ---
+arena:
+  size: [3.0, 3.0]              # 总尺寸 (m)
+  wall_height: 1.2               # 外墙高度 (m)
+
+  # 救援室（2m × 2m 隔间，位于右上角）
+  rescue_room:
+    x_range: [1.0, 3.0]
+    y_range: [1.0, 3.0]
+    description: "救援室 - 右上角2x2m隔间"
+
+  # 门（在房间左墙）
+  door:
+    x: 1.0                       # 门所在墙面 X 坐标
+    y_center: 2.0                # 门中心 Y 坐标
+    width: 0.5                    # 门宽 0.5m
+
+  # 障碍物（堵在门口正中）
+  obstacle:
+    x: 0.85                       # 门前 0.15m
+    y: 2.0                        # 门中心
+    z: 0.15                       # 半高
+    size: [0.3, 0.3, 0.3]       # 0.3m 立方体
+
+  # 走廊
+  corridor:
+    width: 1.0                   # 走廊宽度 1.0m
+    x_range: [0.0, 1.0]         # 垂直走廊 X 范围
+    y_range: [0.0, 1.0]         # 水平走廊 Y 范围
+
+  # 起点
+  start_zone:
+    x: 0.5
+    y: 0.5
+    yaw: 1.5708                  # 面朝北 (朝向门)
+
+  # 号码标识位置
+  number_signs:
+    "01": { x: 0.0,  y: 1.0, z: 0.6, wall: "left" }
+    "02": { x: 0.0,  y: 2.0, z: 0.6, wall: "left" }
+    "03": { x: 1.5, y: 0.0, z: 0.6, wall: "bottom" }
+    "04": { x: 3.0, y: 1.5, z: 0.6, wall: "right" }
+    "05": { x: 2.0, y: 3.0, z: 0.6, wall: "top" }
+
+  # AprilTag 位置
+  apriltags:
+    0: { x: 0.0,  y: 1.5, z: 0.5, location: "左墙走廊" }
+    1: { x: 2.0, y: 0.0, z: 0.5, location: "下墙走廊" }
+    2: { x: 3.0, y: 2.0, z: 0.5, location: "右墙房间内" }
+    3: { x: 1.5, y: 3.0, z: 0.5, location: "上墙房间内" }
+    4: { x: 1.0, y: 2.0, z: 0.75, location: "门框上方" }
